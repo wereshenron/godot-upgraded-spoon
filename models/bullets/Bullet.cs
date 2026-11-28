@@ -58,7 +58,7 @@ public partial class Bullet : Node3D
 			var point = (Vector3)_hit["position"];
 			var collider = _hit["collider"].As<Node>();
 
-			GD.Print(collider);
+			// GD.Print(collider);
 
 			switch (collider)
 			{

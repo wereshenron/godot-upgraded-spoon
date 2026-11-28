@@ -1,3 +1,17 @@
 [gd_scene format=3 uid="uid://bjxnrs70lpvna"]
 
+[ext_resource type="Script" uid="uid://e1b1uggsl2nj" path="res://chunks/generation/Level.cs" id="1_5mrsh"]
+[ext_resource type="PackedScene" uid="uid://cys78sp5v0cs6" path="res://world/spawn_point.tscn" id="1_hjsbj"]
+[ext_resource type="Script" uid="uid://b6ewe0yybheci" path="res://chunks/generation/LevelGenerator.cs" id="2_hjsbj"]
+[ext_resource type="PackedScene" uid="uid://b1gw6u7451ej" path="res://interactables/door.tscn" id="3_cwqvt"]
+
 [node name="Level" type="Node3D" unique_id=1084407157]
+script = ExtResource("1_5mrsh")
+
+[node name="SpawnPoint" parent="." unique_id=1025493340 instance=ExtResource("1_hjsbj")]
+gizmo_extents = 1.96
+
+[node name="LevelGenerator" type="Node3D" parent="." unique_id=1930350639]
+script = ExtResource("2_hjsbj")
+DoorScene = ExtResource("3_cwqvt")
+metadata/_custom_type_script = "uid://b6ewe0yybheci"

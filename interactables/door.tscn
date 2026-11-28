@@ -1,16 +1,27 @@
 [gd_scene format=3 uid="uid://b1gw6u7451ej"]
 
 [ext_resource type="Script" uid="uid://71yk816gggek" path="res://interactables/Door.cs" id="1_8rerx"]
+[ext_resource type="Script" uid="uid://ci5t5yngkm57u" path="res://chunks/Connector.cs" id="2_yney3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yney3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rerx"]
 
-[node name="Door" type="Node3D" unique_id=1208918519 node_paths=PackedStringArray("GeometryList")]
+[node name="Door" type="Node3D" unique_id=1208918519 node_paths=PackedStringArray("SwingPivot", "GeometryList", "InteractableBody", "UiOffset")]
 script = ExtResource("1_8rerx")
+SwingPivot = NodePath("SwingPivot")
 GeometryList = []
 Action = "Open"
 Title = "Door"
+InteractableBody = NodePath("SwingPivot/StaticBody3D")
+UiOffset = NodePath("SwingPivot/UiOffset")
 
 [node name="SwingPivot" type="Node3D" parent="." unique_id=2053137124]
+
+[node name="TriggerArea" type="Area3D" parent="SwingPivot" unique_id=1701864981]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SwingPivot/TriggerArea" unique_id=860913207]
+shape = SubResource("BoxShape3D_yney3")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SwingPivot" unique_id=1037945688]
 
@@ -21,4 +32,6 @@ shape = SubResource("BoxShape3D_8rerx")
 
 [node name="UiOffset" type="Node3D" parent="SwingPivot" unique_id=756795993]
 
-[node name="ConnectionPivot" type="Node3D" parent="." unique_id=1695360151]
+[node name="Connector" type="Marker3D" parent="SwingPivot" unique_id=322562148]
+script = ExtResource("2_yney3")
+metadata/_custom_type_script = "uid://ci5t5yngkm57u"

@@ -32,7 +32,6 @@ public partial class HudController : CanvasLayer
 
 	private void OnPauseStarted(object sender, bool e)
 	{
-		GD.Print(e);
 		switch (e)
 		{
 			case true:

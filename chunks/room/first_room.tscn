@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://d0kdn6jxbcn2y"]
 
-[ext_resource type="PackedScene" uid="uid://e8gfiyd2ngmr" path="res://playground/building_scenes/wood_door.tscn" id="1_hc61n"]
 [ext_resource type="PackedScene" uid="uid://c5t7o3w2x2ohk" path="res://playground/ps1_assets/Models/GLB (recommended)/Modular Structures/doorway_2_1_half.glb" id="1_rpdso"]
 [ext_resource type="Script" uid="uid://b2vwnr3o4xc7e" path="res://chunks/ChunkBase.cs" id="1_uea51"]
 [ext_resource type="PackedScene" uid="uid://bs1ad2wv58jd2" path="res://playground/ps1_assets/Models/GLB (recommended)/Modular Structures/window_2_1_single.glb" id="1_vfwrp"]
@@ -63,9 +62,6 @@ collision_mask = 32769
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/doorway_2_1_half2/StaticBody3D" unique_id=1405616638]
 transform = Transform3D(1, -4.371139e-08, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, -0.00622195, 2.5849304, -0.0037579536)
 shape = SubResource("BoxShape3D_hc61n")
-
-[node name="WoodDoor" parent="Walls/doorway_2_1_half2" unique_id=1208918519 instance=ExtResource("1_hc61n")]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -0.49999988, 0, 0)
 
 [node name="wall_1_2_half2" parent="Walls" unique_id=1524659655 instance=ExtResource("5_w8xmq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.8912474, 0, 1)

@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://brcd0l3ocimxd"]
 
 [ext_resource type="PackedScene" uid="uid://bhjv8vsyvv7xs" path="res://world/world_environment.tscn" id="1_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://d0kdn6jxbcn2y" path="res://chunks/room/first_room.tscn" id="4_dg77c"]
+[ext_resource type="PackedScene" uid="uid://71eefpmgn47l" path="res://levels/first_level.tscn" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://daokd5re032ms" path="res://world/teleporter.tscn" id="5_lquwl"]
-[ext_resource type="PackedScene" uid="uid://cys78sp5v0cs6" path="res://world/spawn_point.tscn" id="10_w48qg"]
 
 [node name="Main" type="Node3D" unique_id=1451496822]
+
+[node name="Level" parent="." unique_id=1084407157 instance=ExtResource("1_h2yge")]
 
 [node name="WorldEnvironment" parent="." unique_id=1114468117 instance=ExtResource("1_1bvp3")]
 
@@ -17,19 +18,12 @@ light_energy = 4.625
 light_specular = 0.0
 shadow_enabled = true
 
-[node name="SpawnPoint" parent="." unique_id=1025493340 instance=ExtResource("10_w48qg")]
-transform = Transform3D(2.9802322e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 2.9802322e-08, -2.703, 1, 0)
-gizmo_extents = 6.31
-
 [node name="Teleporter" parent="." unique_id=617189033 node_paths=PackedStringArray("SpawnPoint") instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.51279, 0)
 collision_layer = 32769
 monitorable = false
-SpawnPoint = NodePath("../SpawnPoint")
+SpawnPoint = NodePath("")
 
 [node name="Teleporter2" parent="." unique_id=47569724 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 529.7759, 0)
 monitorable = false
-
-[node name="House" parent="." unique_id=1045293935 instance=ExtResource("4_dg77c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9993591, 0.010350227, 0.00037527084)

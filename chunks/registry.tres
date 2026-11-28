@@ -7,4 +7,5 @@
 [resource]
 script = ExtResource("1_gjles")
 Chunks = Array[Object]([ExtResource("1_oreio"), ExtResource("2_hrftr")])
+FixedStart = [ExtResource("1_oreio")]
 metadata/_custom_type_script = "uid://darxqwvbt66dl"
