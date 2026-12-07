@@ -4,10 +4,11 @@
 [ext_resource type="Resource" uid="uid://vi8eraonl7c4" path="res://chunks/caps/first_cap.tres" id="1_hrftr"]
 [ext_resource type="Resource" uid="uid://t46ya64cb5oe" path="res://chunks/room/first_room/first_room.tres" id="1_oreio"]
 [ext_resource type="Resource" uid="uid://cjlq7sj0bl43i" path="res://chunks/corridor/first_corridor.tres" id="3_hrftr"]
+[ext_resource type="Resource" uid="uid://b4olpciaay2n3" path="res://chunks/room/empty_room/empty_room.tres" id="3_l8414"]
 
 [resource]
 script = ExtResource("1_gjles")
-Chunks = Array[Object]([ExtResource("1_oreio"), ExtResource("3_hrftr")])
+Chunks = Array[Object]([ExtResource("3_hrftr"), ExtResource("3_l8414")])
 Caps = Array[Object]([ExtResource("1_hrftr")])
 FixedStart = [ExtResource("1_oreio"), ExtResource("3_hrftr")]
 metadata/_custom_type_script = "uid://darxqwvbt66dl"

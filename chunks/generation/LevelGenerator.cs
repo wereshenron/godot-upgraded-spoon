@@ -12,9 +12,8 @@ public partial class LevelGenerator : Node3D
 	[Export] public PackedScene DoorScene { get; set; }
 
 	/// Hard cap on total rooms, including cap chunks.
-	[Export]
-	public int MaxRooms { get; set; } = 12;
-
+	[Export] public int MaxRooms { get; set; } = 12;
+	[Export] public int PlacementTries { get; set; } = 8;
 	[Export] public Level Level { get; set; }
 
 	private readonly Dictionary<ChunkBase, Aabb> _live = new();
@@ -47,6 +46,7 @@ public partial class LevelGenerator : Node3D
 		AddChild(first);
 		_live[first] = GlobalTransform * first.Transform * first.LocalBounds;
 		RegisterOpen(first, except: null);
+		
 
 		foreach (var data in fixedStart.Skip(1))
 		{
@@ -69,10 +69,13 @@ public partial class LevelGenerator : Node3D
 			// rooms after placing = live + 1 + reserved caps + (newConnectors) <= MaxRooms
 			var reserved = _open.Count + _toCap.Count;
 			var allowedNewOpen = MaxRooms - _live.Count - 1 - reserved;
-
+			
+			GD.Print($"live={_live.Count} open={_open.Count} toCap={_toCap.Count} allowed={allowedNewOpen} max={MaxRooms} anchor={room.SceneFilePath}");
+			
 			if (allowedNewOpen < 0 || !Link(room, conn, pool, allowedNewOpen))
 				_toCap.Add((room, conn));
 		}
+
 
 		// 3. Cap everything that's left.
 		foreach (var (room, conn) in _toCap)
@@ -85,12 +88,17 @@ public partial class LevelGenerator : Node3D
 		}
 
 		_toCap.Clear();
+		GD.Print($"final live={_live.Count}");
 	}
 
 	private void RegisterOpen(ChunkBase room, Connector except)
 	{
-		foreach (var c in room.GetConnectors().Where(c => c != except))
-			_open.Add((room, c));
+		foreach (var c in room.GetConnectors())
+		{
+			var skip = c == except;
+			GD.Print($"  conn {c.Name} pos={c.GlobalPosition} fwd={-c.GlobalBasis.Z} id={c.GetInstanceId()} except={except?.GetInstanceId()} skip={skip}");
+			if (!skip) _open.Add((room, c));
+		}
 	}
 
 	private Door CreateDoor(ChunkBase room, Connector conn)
@@ -109,48 +117,53 @@ public partial class LevelGenerator : Node3D
 	private bool Link(ChunkBase anchorRoom, Connector anchor, IReadOnlyList<ChunkData> source, int maxNewOpen)
 	{
 		if (source == null || source.Count == 0) return false;
+		
 
-		for (var i = 0; i < 8; i++)
+		for (var i = 0; i < PlacementTries; i++)
 		{
 			var chunkData = source[_rng.RandiRange(0, source.Count - 1)];
-			var chunk = chunkData.ChunkScene.Instantiate<ChunkBase>();
-			chunk.ChunkData = chunkData;
-			var connectors = chunk.GetConnectors().ToList();
+			var newChunk = chunkData.ChunkScene.Instantiate<ChunkBase>();
+			newChunk.ChunkData = chunkData;
+			var connectors = newChunk.GetConnectors().ToList();
 			var fits = connectors.Where(c => c.Size == anchor.Size).ToList();
-
+			
+			
 			if (fits.Count > 0 && connectors.Count - 1 <= maxNewOpen)
 			{
 				var mine = fits[_rng.RandiRange(0, fits.Count - 1)];
 				var flip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi), Vector3.Zero);
-				chunk.Transform = anchor.GlobalTransform * flip * mine.Transform.AffineInverse();
-				var bounds = (GlobalTransform * chunk.Transform * chunk.LocalBounds).Grow(-0.1f);
+				newChunk.Transform = anchor.GlobalTransform * flip * mine.Transform.AffineInverse();
+				var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds).Grow(-0.1f);
 
+				
 				if (!_live.Any(kv => kv.Value.Intersects(bounds)))
 				{
-					AddChild(chunk);
-					_live[chunk] = bounds;
+					AddChild(newChunk);
+					_live[newChunk] = bounds;
+					
+					GD.Print($"placed {chunkData.ChunkScene.ResourcePath} intended={newChunk.Transform.Origin} actual={newChunk.GlobalPosition} mine={mine.GlobalPosition} anchor={anchor.GlobalPosition}");
 
 					var originalRoomIsCorridor = anchorRoom.ChunkData.ChunkType == "corridor";
 					var newRoomIsCorridor = chunkData.ChunkType == "corridor";
-					GD.Print("Existing room type is corridor:" + originalRoomIsCorridor);
-					GD.Print("New room type is corridor:" + newRoomIsCorridor);
-
-					GD.Print("Anchor room data: " + anchorRoom.SceneFilePath);
-					GD.Print("New room data: " + chunk.SceneFilePath);
+					// GD.Print("Existing room type is corridor:" + originalRoomIsCorridor);
+					// GD.Print("New room type is corridor:" + newRoomIsCorridor);
+					//
+					// GD.Print("Anchor room data: " + anchorRoom.SceneFilePath);
+					// GD.Print("New room data: " + newChunk.SceneFilePath);
 
 					if (!(originalRoomIsCorridor && newRoomIsCorridor))
 					{
 						var door = CreateDoor(anchorRoom, anchor);
-						door.Room[1] = chunk;
+						door.Room[1] = newChunk;
 						door.Conn[1] = mine;
 					}
 					
-					RegisterOpen(chunk, except: mine);
+					RegisterOpen(newChunk, except: mine);
 					return true;
 				}
 			}
 
-			chunk.Free(); // never entered the tree, so Free() rather than QueueFree()
+			newChunk.Free(); // never entered the tree, so Free() rather than QueueFree()
 		}
 
 		return false;

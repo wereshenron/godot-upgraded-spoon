@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="ChunkData" format=3 uid="uid://vi8eraonl7c4"]
 
-[ext_resource type="PackedScene" uid="uid://4rx3a1cv0sly" path="res://chunks/corridor/first_corridor.tscn" id="1_fq372"]
+[ext_resource type="PackedScene" uid="uid://bdota0fc534ca" path="res://chunks/caps/first_cap.tscn" id="1_h4ym1"]
 [ext_resource type="Script" uid="uid://dax1f35ph3fb2" path="res://chunks/ChunkData.cs" id="2_i270h"]
 
 [resource]
 script = ExtResource("2_i270h")
-ChunkScene = ExtResource("1_fq372")
+ChunkScene = ExtResource("1_h4ym1")
 ChunkType = "cap"
 TierMin = 1
 TierMax = 1

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvsto14uodglk"]
 
 [ext_resource type="PackedScene" uid="uid://4rx3a1cv0sly" path="res://chunks/corridor/first_corridor.tscn" id="1_e07k7"]
+[ext_resource type="PackedScene" uid="uid://d0twgll5xpcvu" path="res://playground/building_scenes/doorways/doorway.tscn" id="2_m4g6v"]
 
 [node name="Hallway" type="Node3D" unique_id=1222331627]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
@@ -10,3 +11,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 
 
 [node name="FirstCorridor2" parent="." unique_id=293317264 instance=ExtResource("1_e07k7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6, 0, 2.6226832e-07)
+
+[node name="Doorway" parent="." unique_id=2062650998 instance=ExtResource("2_m4g6v")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9999995, 0, 12)
