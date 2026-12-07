@@ -120,7 +120,7 @@ TriggerArea = NodePath("SwingPivot/TriggerArea")
 GeometryList = [NodePath("SwingPivot/Mesh/door_4_loose/door_4_loose_handle")]
 
 [node name="SwingPivot" parent="." index="0" unique_id=2053137124]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.06254734)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
 
 [node name="CollisionShape3D" parent="SwingPivot/TriggerArea" parent_id_path=PackedInt32Array(1701864981) index="0" unique_id=860913207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.0635376, 0)
@@ -134,7 +134,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5
 shape = SubResource("BoxShape3D_ay546")
 
 [node name="Mesh" parent="SwingPivot" index="2" unique_id=881630646]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
 
 [node name="door_4_loose" type="MeshInstance3D" parent="SwingPivot/Mesh" index="0" unique_id=1452374639]
 mesh = SubResource("ArrayMesh_fcys7")

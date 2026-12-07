@@ -85,5 +85,4 @@ collision_layer = 32769
 collision_mask = 32769
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1793076659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015869143, -0.0074157715, 0.0044555664)
 shape = SubResource("BoxShape3D_ync8c")

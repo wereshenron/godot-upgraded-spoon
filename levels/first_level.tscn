@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bjxnrs70lpvna" path="res://levels/level.tscn" id="1_1uo7f"]
 [ext_resource type="PackedScene" uid="uid://e8gfiyd2ngmr" path="res://playground/building_scenes/wood_door.tscn" id="2_5vond"]
 
-[node name="FirstLevel" unique_id=1084407157 instance=ExtResource("1_1uo7f")]
+[node name="FirstLevel" unique_id=1084407157 node_paths=PackedStringArray("LevelGenerator") instance=ExtResource("1_1uo7f")]
+LevelGenerator = NodePath("LevelGenerator")
+ManualSeed = 4911175833136551936
 
 [node name="SpawnPoint" parent="." index="0" unique_id=1025493340]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9933879, 0)

@@ -1,5 +1,6 @@
 using Godot;
 using upgradedspoon.chunks;
+using upgradedspoon.chunks.generation;
 using upgradedspoon.player.controller;
 using upgradedspoon.world;
 
@@ -10,7 +11,8 @@ public partial class GameManager : Node
 	public static GameManager Instance { get; private set; }
 	public PlayerController Player;
 	public ChunkRegistry ChunkRegistry = GD.Load<ChunkRegistry>("res://chunks/registry.tres");
-	public RandomNumberGenerator RNG = new RandomNumberGenerator();
+	public RandomNumberGenerator RNG = new();
+	public Level ActiveLevel { get; set; }
 	
 	private PackedScene _playerScene = GD.Load<PackedScene>("res://player/Player.tscn");
 

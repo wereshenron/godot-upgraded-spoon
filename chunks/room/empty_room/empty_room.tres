@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChunkData" format=3 uid="uid://b4olpciaay2n3"]
+
+[ext_resource type="PackedScene" uid="uid://cmjf3n2iliykq" path="res://chunks/room/empty_room/empty_room.tscn" id="1_5mc20"]
+[ext_resource type="Script" uid="uid://dax1f35ph3fb2" path="res://chunks/ChunkData.cs" id="2_lpjje"]
+
+[resource]
+script = ExtResource("2_lpjje")
+ChunkScene = ExtResource("1_5mc20")
+ChunkType = "room"
+metadata/_custom_type_script = "uid://dax1f35ph3fb2"

@@ -6,6 +6,7 @@ namespace upgradedspoon.chunks;
 public partial class ChunkRegistry : Resource
 {
     [Export] public ChunkData[] Chunks { get; set; }
+    [Export] public ChunkData[] Caps { get; set; }
     [Export] public ChunkData[] FixedStart { get; set; } = [];
     
     public ChunkRegistry() {}

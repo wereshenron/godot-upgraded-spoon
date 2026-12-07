@@ -1,7 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using upgradedspoon.globals;
 using upgradedspoon.interactables;
 
 namespace upgradedspoon.chunks.generation;
@@ -11,118 +11,148 @@ public partial class LevelGenerator : Node3D
 {
 	[Export] public PackedScene DoorScene { get; set; }
 
+	/// Hard cap on total rooms, including cap chunks.
+	[Export]
+	public int MaxRooms { get; set; } = 12;
+
+	[Export] public Level Level { get; set; }
+
 	private readonly Dictionary<ChunkBase, Aabb> _live = new();
 	private readonly RandomNumberGenerator _rng = new();
-	private IReadOnlyList<ChunkData> _pool;
-	private (Door door, ChunkBase old)? _pendingSwap;
-	private readonly Queue<ChunkData> _fixed = new();
 
-	public void Generate(IReadOnlyList<ChunkData> fixedStart, IReadOnlyList<ChunkData> pool, ulong seed)
+	// Connectors that still need something attached.
+	private readonly List<(ChunkBase room, Connector conn)> _open = [];
+
+	// Connectors where growth failed (or the budget ran out). These get capped.
+	private readonly List<(ChunkBase room, Connector conn)> _toCap = [];
+
+	public override void _Ready()
+	{
+		if (Level == null) return;
+		GameManager.Instance.ActiveLevel = Level;
+	}
+
+	public void Generate(IReadOnlyList<ChunkData> fixedStart, IReadOnlyList<ChunkData> pool,
+		IReadOnlyList<ChunkData> caps, ulong seed)
 	{
 		_rng.Seed = seed;
-		_pool = pool;
-		_fixed.Clear();
-		foreach (var f in fixedStart.Skip(1)) _fixed.Enqueue(f);
+		_live.Clear();
+		_open.Clear();
+		_toCap.Clear();
 
-		var first = fixedStart[0].ChunkScene.Instantiate<ChunkBase>();
+		// 1. Fixed start
+		var firstData = fixedStart[0];
+		var first = firstData.ChunkScene.Instantiate<ChunkBase>();
+		first.ChunkData = firstData;
 		AddChild(first);
-		_live[first] = first.LocalBounds;
-		SpawnDoors(first, except: null);
-	}
+		_live[first] = GlobalTransform * first.Transform * first.LocalBounds;
+		RegisterOpen(first, except: null);
 
-	private void SpawnDoors(ChunkBase room, Connector except)
-	{
-		foreach (var connector in room.GetConnectors().Where(connector => connector != except))
+		foreach (var data in fixedStart.Skip(1))
 		{
-			var door = DoorScene.Instantiate<Door>();
-			room.AddChild(door);
-			door.GlobalTransform = connector.GlobalTransform;
-			door.Room[0] = room;
-			door.Conn[0] = connector;
-			door.Opening += OnDoorOpening;
-			door.Crossed += OnDoorCrossed;
+			if (_open.Count == 0) break;
+			var (room, conn) = _open[0];
+			_open.RemoveAt(0);
+			if (!Link(room, conn, [data], int.MaxValue))
+				GD.PushError($"Fixed chunk {data.ResourcePath} didn't fit");
 		}
-	}
 
-	private void OnDoorOpening(object sender, EventArgs e)
-	{
-		if (sender is not Door door) return;
-		bool live0 = IsLive(door.Room[0]), live1 = IsLive(door.Room[1]);
-		if (live0 && live1) return; // both sides already exist
-		if (!Attach(door, side: live0 ? 1 : 0, ignore: null))
-			door.Lock(); // nothing fit: becomes a prop door
-	}
-
-	private void OnDoorCrossed(object sender, DoorCrossedArgs args)
-	{
-		if (sender is not Door door) return;
-		door.Reparent(args.To); // door now belongs to the room being kept
- 
-		// anything that isn't the room you left or entered is unreachable now
-		foreach (var r in _live.Keys.Where(r => r != args.From && r != args.To).ToList())
+		// 2. Random growth. Stop when we hit MaxRooms or run out of open connectors.
+		//    Every open/pending connector will need a cap later, so reserve room for them.
+		while (_open.Count > 0)
 		{
-			_live.Remove(r);
-			r.QueueFree();
+			var i = _rng.RandiRange(0, _open.Count - 1); // use 0 for BFS-ish, Count-1 for long corridors
+			var (room, conn) = _open[i];
+			// var data = pool.Where();
+			_open.RemoveAt(i);
+
+			// rooms after placing = live + 1 + reserved caps + (newConnectors) <= MaxRooms
+			var reserved = _open.Count + _toCap.Count;
+			var allowedNewOpen = MaxRooms - _live.Count - 1 - reserved;
+
+			if (allowedNewOpen < 0 || !Link(room, conn, pool, allowedNewOpen))
+				_toCap.Add((room, conn));
 		}
- 
-		_pendingSwap = (door, args.From);
+
+		// 3. Cap everything that's left.
+		foreach (var (room, conn) in _toCap)
+		{
+			if (Link(room, conn, caps, int.MaxValue)) continue;
+
+			// No cap fit: seal it with a prop door so there's no open end.f
+			var door = CreateDoor(room, conn);
+			door.Lock();
+		}
+
+		_toCap.Clear();
 	}
 
-	public override void _Process(double delta)
+	private void RegisterOpen(ChunkBase room, Connector except)
 	{
-		GD.Print("Processing level generator");
-		if (_pendingSwap is not { } p || !IsHidden(p.door)) return;
-		_pendingSwap = null;
-
-		var side = p.door.Room[0] == p.old ? 0 : 1;
-		if (!Attach(p.door, side, ignore: p.old)) return; // if it fails, just keep the old room
-		_live.Remove(p.old);
-		p.old.GetParent().RemoveChild(p.old);
-		p.old.QueueFree();
+		foreach (var c in room.GetConnectors().Where(c => c != except))
+			_open.Add((room, c));
 	}
 
-	// Place a random room on one side of a door, anchored to the connector on the other side.
-	private bool Attach(Door door, int side, ChunkBase ignore)
+	private Door CreateDoor(ChunkBase room, Connector conn)
 	{
-		var anchor = door.Conn[1 - side];
+		var door = DoorScene.Instantiate<Door>();
+		room.AddChild(door);
+		door.GlobalTransform = conn.GlobalTransform;
+		door.Room[0] = room;
+		door.Conn[0] = conn;
+		return door;
+	}
+
+	/// Tries to attach a random chunk from `source` to `anchor`. On success, adds the chunk,
+	/// creates the door between them, and queues the new chunk's other connectors.
+	/// `maxNewOpen` limits how many unconnected connectors the new chunk may add.
+	private bool Link(ChunkBase anchorRoom, Connector anchor, IReadOnlyList<ChunkData> source, int maxNewOpen)
+	{
+		if (source == null || source.Count == 0) return false;
+
 		for (var i = 0; i < 8; i++)
 		{
-			var chunk = _pool[_rng.RandiRange(0, _pool.Count - 1)].ChunkScene.Instantiate<ChunkBase>();
-			var fits = chunk.GetConnectors().Where(c => c.Size == anchor.Size).ToList();
-			if (fits.Count > 0)
+			var chunkData = source[_rng.RandiRange(0, source.Count - 1)];
+			var chunk = chunkData.ChunkScene.Instantiate<ChunkBase>();
+			chunk.ChunkData = chunkData;
+			var connectors = chunk.GetConnectors().ToList();
+			var fits = connectors.Where(c => c.Size == anchor.Size).ToList();
+
+			if (fits.Count > 0 && connectors.Count - 1 <= maxNewOpen)
 			{
 				var mine = fits[_rng.RandiRange(0, fits.Count - 1)];
 				var flip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi), Vector3.Zero);
 				chunk.Transform = anchor.GlobalTransform * flip * mine.Transform.AffineInverse();
-				var bounds = chunk.LocalBounds.Grow(-0.1f);
+				var bounds = (GlobalTransform * chunk.Transform * chunk.LocalBounds).Grow(-0.1f);
 
-				if (!_live.Any(kv => kv.Key != ignore && kv.Value.Intersects(bounds)))
+				if (!_live.Any(kv => kv.Value.Intersects(bounds)))
 				{
 					AddChild(chunk);
 					_live[chunk] = bounds;
-					door.Room[side] = chunk;
-					door.Conn[side] = mine;
-					SpawnDoors(chunk, except: mine);
+
+					var originalRoomIsCorridor = anchorRoom.ChunkData.ChunkType == "corridor";
+					var newRoomIsCorridor = chunkData.ChunkType == "corridor";
+					GD.Print("Existing room type is corridor:" + originalRoomIsCorridor);
+					GD.Print("New room type is corridor:" + newRoomIsCorridor);
+
+					GD.Print("Anchor room data: " + anchorRoom.SceneFilePath);
+					GD.Print("New room data: " + chunk.SceneFilePath);
+
+					if (!(originalRoomIsCorridor && newRoomIsCorridor))
+					{
+						var door = CreateDoor(anchorRoom, anchor);
+						door.Room[1] = chunk;
+						door.Conn[1] = mine;
+					}
+					
+					RegisterOpen(chunk, except: mine);
 					return true;
 				}
 			}
 
-			chunk.QueueFree();
+			chunk.Free(); // never entered the tree, so Free() rather than QueueFree()
 		}
 
 		return false;
-	}
-
-	private bool IsLive(ChunkBase room) => room != null && _live.ContainsKey(room);
-
-	// Assumes the door's origin is at the doorway's floor center
-	private bool IsHidden(Door door)
-	{
-		var cam = GetViewport().GetCamera3D();
-		var mid = door.GlobalPosition + Vector3.Up;
-		var half = door.GlobalBasis.X * 0.5f;
-		return !(cam.IsPositionInFrustum(mid)
-				 || cam.IsPositionInFrustum(mid + half)
-				 || cam.IsPositionInFrustum(mid - half));
 	}
 }

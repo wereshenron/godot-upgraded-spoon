@@ -18,11 +18,10 @@ light_energy = 4.625
 light_specular = 0.0
 shadow_enabled = true
 
-[node name="Teleporter" parent="." unique_id=617189033 node_paths=PackedStringArray("SpawnPoint") instance=ExtResource("5_lquwl")]
+[node name="Teleporter" parent="." unique_id=617189033 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.51279, 0)
 collision_layer = 32769
 monitorable = false
-SpawnPoint = NodePath("")
 
 [node name="Teleporter2" parent="." unique_id=47569724 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 529.7759, 0)

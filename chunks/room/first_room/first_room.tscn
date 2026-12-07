@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://b2vwnr3o4xc7e" path="res://chunks/ChunkBase.cs" id="1_uea51"]
 [ext_resource type="PackedScene" uid="uid://bs1ad2wv58jd2" path="res://playground/ps1_assets/Models/GLB (recommended)/Modular Structures/window_2_1_single.glb" id="1_vfwrp"]
 [ext_resource type="PackedScene" uid="uid://bhkw3l3j2koa5" path="res://playground/ps1_assets/Models/GLB (recommended)/Modular Structures/wall_2_1.glb" id="2_auyw0"]
-[ext_resource type="PackedScene" uid="uid://bgoi8yuk0d2w5" path="res://playground/ps1_assets/Models/GLB (recommended)/Modular Structures/wall_1_2_half.glb" id="5_w8xmq"]
+[ext_resource type="PackedScene" uid="uid://d0gxbrmsfwtpt" path="res://playground/building_scenes/patterned_wall_half.tscn" id="4_3rm2m"]
 [ext_resource type="PackedScene" uid="uid://wma2gtplq5wy" path="res://playground/building_scenes/wood_floor.tscn" id="6_2w1pf"]
 [ext_resource type="PackedScene" uid="uid://cus2bg2dw6fx7" path="res://playground/ps1_assets/Models/GLB (recommended)/Modular Structures/floor_ceiling_3.glb" id="6_rpdso"]
 [ext_resource type="PackedScene" uid="uid://c4x72vaqbnvjn" path="res://playground/ps1_assets/Models/GLB (recommended)/Lighting/lamp_5_on.glb" id="9_vlmht"]
@@ -15,9 +15,6 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hc61n"]
 size = Vector3(1.1448135, 0.3755722, 0.7702637)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jibk7"]
-size = Vector3(2.2604065, 0.2793808, 2.980957)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ge2ef"]
 size = Vector3(7.5265503, 0.2974472, 2.980957)
@@ -39,7 +36,11 @@ size = Vector3(1.5876465, 0.63983154, 1)
 
 [node name="FirstRoom" type="Node3D" unique_id=102316227]
 script = ExtResource("1_uea51")
-LocalBounds = AABB(-3.2600002, -0.0100004785, -2.045, 8.350001, 3.0695004, 8.135)
+GridUnit = 1.0
+LocalBounds = AABB(-3, 0, -2, 8, 4, 8)
+SnapTolerance = 0.5
+VerticalUnit = 2.0
+GeometryOverhang = 0.555
 metadata/_custom_type_script = "uid://b2vwnr3o4xc7e"
 
 [node name="Connector" type="Marker3D" parent="." unique_id=2109420742]
@@ -63,16 +64,8 @@ collision_mask = 32769
 transform = Transform3D(1, -4.371139e-08, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, -0.00622195, 2.5849304, -0.0037579536)
 shape = SubResource("BoxShape3D_hc61n")
 
-[node name="wall_1_2_half2" parent="Walls" unique_id=1524659655 instance=ExtResource("5_w8xmq")]
+[node name="wall_1_2_half2" parent="Walls" unique_id=1421913786 instance=ExtResource("4_3rm2m")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.8912474, 0, 1)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/wall_1_2_half2" unique_id=153273653]
-collision_layer = 32769
-collision_mask = 32769
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/wall_1_2_half2/StaticBody3D" unique_id=1824215687]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, -0.25929284, 1.4795837, -0.10938692)
-shape = SubResource("BoxShape3D_jibk7")
 
 [node name="window_2_1_single2" parent="Walls" unique_id=308875509 instance=ExtResource("1_vfwrp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
