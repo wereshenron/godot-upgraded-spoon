@@ -20,14 +20,20 @@ public partial class LevelGenerator : Node3D
 	private readonly RandomNumberGenerator _rng = new();
 
 	// Connectors that still need something attached.
-	private readonly List<(ChunkBase room, Connector conn)> _open = [];
+	private readonly List<(ChunkBase room, Connector conn)> _openConnectors = [];
 
 	// Connectors where growth failed (or the budget ran out). These get capped.
 	private readonly List<(ChunkBase room, Connector conn)> _toCap = [];
+	
+	private IReadOnlyList<ChunkData> _caps;
+	private static readonly Transform3D Flip = new(new Basis(Vector3.Up, Mathf.Pi), Vector3.Zero);
 
 	public override void _Ready()
 	{
 		if (Level == null) return;
+
+		_caps = GameManager.Instance.ChunkRegistry.Caps;
+		
 		GameManager.Instance.ActiveLevel = Level;
 	}
 
@@ -36,7 +42,7 @@ public partial class LevelGenerator : Node3D
 	{
 		_rng.Seed = seed;
 		_live.Clear();
-		_open.Clear();
+		_openConnectors.Clear();
 		_toCap.Clear();
 
 		// 1. Fixed start
@@ -48,29 +54,30 @@ public partial class LevelGenerator : Node3D
 		RegisterOpen(first, except: null);
 		
 
+		// Fixed start if any available.
 		foreach (var data in fixedStart.Skip(1))
 		{
-			if (_open.Count == 0) break;
-			var (room, conn) = _open[0];
-			_open.RemoveAt(0);
+			if (_openConnectors.Count == 0) break;
+			var (room, conn) = _openConnectors[0];
+			_openConnectors.RemoveAt(0);
 			if (!Link(room, conn, [data], int.MaxValue))
 				GD.PushError($"Fixed chunk {data.ResourcePath} didn't fit");
 		}
 
 		// 2. Random growth. Stop when we hit MaxRooms or run out of open connectors.
 		//    Every open/pending connector will need a cap later, so reserve room for them.
-		while (_open.Count > 0)
+		while (_openConnectors.Count > 0)
 		{
-			var i = _rng.RandiRange(0, _open.Count - 1); // use 0 for BFS-ish, Count-1 for long corridors
-			var (room, conn) = _open[i];
+			var i = _rng.RandiRange(0, _openConnectors.Count - 1); // use 0 for BFS-ish, Count-1 for long corridors
+			var (room, conn) = _openConnectors[i];
 			// var data = pool.Where();
-			_open.RemoveAt(i);
+			_openConnectors.RemoveAt(i);
 
 			// rooms after placing = live + 1 + reserved caps + (newConnectors) <= MaxRooms
-			var reserved = _open.Count + _toCap.Count;
+			var reserved = _openConnectors.Count + _toCap.Count;
 			var allowedNewOpen = MaxRooms - _live.Count - 1 - reserved;
 			
-			GD.Print($"live={_live.Count} open={_open.Count} toCap={_toCap.Count} allowed={allowedNewOpen} max={MaxRooms} anchor={room.SceneFilePath}");
+			GD.Print($"live={_live.Count} open={_openConnectors.Count} toCap={_toCap.Count} allowed={allowedNewOpen} max={MaxRooms} anchor={room.SceneFilePath}");
 			
 			if (allowedNewOpen < 0 || !Link(room, conn, pool, allowedNewOpen))
 				_toCap.Add((room, conn));
@@ -97,7 +104,7 @@ public partial class LevelGenerator : Node3D
 		{
 			var skip = c == except;
 			GD.Print($"  conn {c.Name} pos={c.GlobalPosition} fwd={-c.GlobalBasis.Z} id={c.GetInstanceId()} except={except?.GetInstanceId()} skip={skip}");
-			if (!skip) _open.Add((room, c));
+			if (!skip) _openConnectors.Add((room, c));
 		}
 	}
 
@@ -136,34 +143,76 @@ public partial class LevelGenerator : Node3D
 				var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds).Grow(-0.1f);
 
 				
-				if (!_live.Any(kv => kv.Value.Intersects(bounds)))
+				if (!_live.Values.Any(b => b.Intersects(bounds)))
 				{
-					AddChild(newChunk);
-					_live[newChunk] = bounds;
-					
-					GD.Print($"placed {chunkData.ChunkScene.ResourcePath} intended={newChunk.Transform.Origin} actual={newChunk.GlobalPosition} mine={mine.GlobalPosition} anchor={anchor.GlobalPosition}");
+					_live[newChunk] = bounds; // tentative
 
-					var originalRoomIsCorridor = anchorRoom.ChunkData.ChunkType == "corridor";
-					var newRoomIsCorridor = chunkData.ChunkType == "corridor";
-					// GD.Print("Existing room type is corridor:" + originalRoomIsCorridor);
-					// GD.Print("New room type is corridor:" + newRoomIsCorridor);
-					//
-					// GD.Print("Anchor room data: " + anchorRoom.SceneFilePath);
-					// GD.Print("New room data: " + newChunk.SceneFilePath);
-
-					if (!(originalRoomIsCorridor && newRoomIsCorridor))
+					if (LeavesAreCappable(newChunk, mine))
 					{
-						var door = CreateDoor(anchorRoom, anchor);
-						door.Room[1] = newChunk;
-						door.Conn[1] = mine;
+						AddChild(newChunk);
+
+						var originalRoomIsCorridor = anchorRoom.ChunkData.ChunkType == "corridor";
+						var newRoomIsCorridor = chunkData.ChunkType == "corridor";
+						if (!(originalRoomIsCorridor && newRoomIsCorridor))
+						{
+							var door = CreateDoor(anchorRoom, anchor);
+							door.Room[1] = newChunk;
+							door.Conn[1] = mine;
+						}
+
+						RegisterOpen(newChunk, except: mine);
+						return true;
 					}
-					
-					RegisterOpen(newChunk, except: mine);
-					return true;
+
+					GD.Print("Not cappable");
+
+					_live.Remove(newChunk); // rejected, fall through to Free() below
 				}
 			}
 
 			newChunk.Free(); // never entered the tree, so Free() rather than QueueFree()
+		}
+
+		return false;
+	}
+	
+	/// True if every connector the new chunk adds (other than the one we attach through)
+	/// could still be sealed by some cap given the current layout.
+	private bool LeavesAreCappable(ChunkBase newChunk, Connector mine)
+	{
+		foreach (var c in newChunk.GetConnectors())
+		{
+			if (c.GetInstanceId() == mine.GetInstanceId()) continue;
+
+			// Same math Link uses, so newChunk need not be in the tree yet.
+			var worldAnchor = GlobalTransform * newChunk.Transform * c.Transform;
+			if (!CanAttachAny(c, worldAnchor, _caps)) return false;
+		}
+		return true;
+	}
+
+	private bool CanAttachAny(Connector anchor, Transform3D worldAnchor, IReadOnlyList<ChunkData> source)
+	{
+		GD.Print(source);
+		if (source == null) return false;
+
+		foreach (var data in source) // try all of them, not random, so a "no" is a real no
+		{
+			var probe = data.ChunkScene.Instantiate<ChunkBase>();
+			GD.Print(probe.SceneFilePath);
+			try
+			{
+				foreach (var c in probe.GetConnectors().Where(c => c.Size == anchor.Size))
+				{
+					var xf = worldAnchor * Flip * c.Transform.AffineInverse();
+					var bounds = (GlobalTransform * xf * probe.LocalBounds).Grow(-0.1f);
+					if (!_live.Values.Any(b => b.Intersects(bounds))) return true;
+				}
+			}
+			finally
+			{
+				probe.Free(); // never entered the tree
+			}
 		}
 
 		return false;

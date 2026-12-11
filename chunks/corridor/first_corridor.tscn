@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://ci5t5yngkm57u" path="res://chunks/Connector.cs" id="3_1117x"]
 [ext_resource type="PackedScene" uid="uid://d0gxbrmsfwtpt" path="res://playground/building_scenes/walls/patterned_wall_half.tscn" id="4_1fopn"]
 [ext_resource type="PackedScene" uid="uid://wma2gtplq5wy" path="res://playground/building_scenes/floors/wood_floor.tscn" id="4_xb722"]
+[ext_resource type="PackedScene" uid="uid://wp4nh38y3w1w" path="res://holdables/throwables/crate.tscn" id="5_60d0h"]
+[ext_resource type="PackedScene" uid="uid://dwy0lln3oxto2" path="res://playground/building_scenes/lights/fan_1.tscn" id="6_34suu"]
 
 [node name="FirstCorridor" type="Node3D" unique_id=655397087]
 script = ExtResource("1_60d0h")
@@ -61,3 +63,14 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.0
 
 [node name="PatternedWallHalf4" parent="." unique_id=1084118486 instance=ExtResource("4_1fopn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9999998, 0, 5)
+
+[node name="Crate" parent="." unique_id=1541687413 instance=ExtResource("5_60d0h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 5)
+
+[node name="Crate2" parent="." unique_id=1565128545 instance=ExtResource("5_60d0h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4)
+
+[node name="OverheadLight" parent="." unique_id=603342887 instance=ExtResource("6_34suu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5)
+
+[editable path="PatternedWallHalf4"]

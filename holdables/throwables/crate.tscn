@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://wp4nh38y3w1w"]
+
+[ext_resource type="Script" uid="uid://cvy8v7pdt4ypx" path="res://traits/Throwable.cs" id="1_8hvjh"]
+[ext_resource type="PackedScene" uid="uid://cwbwgjcohdv7v" path="res://playground/ps1_assets/Models/GLB (recommended)/Large Props/supply_crate_1_3_empty.glb" id="2_8hvjh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kek77"]
+size = Vector3(0.62072754, 0.08151245, 0.40930176)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8hvjh"]
+size = Vector3(0.114593506, 0.08151245, 0.40930176)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jfsnr"]
+size = Vector3(0.114593506, 0.03147888, 0.4336548)
+
+[node name="Crate" type="RigidBody3D" unique_id=1541687413 groups=["Holdable"]]
+mass = 4.536
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1341274789]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -0.0015441924, 0.026637264, 0.0002014162)
+shape = SubResource("BoxShape3D_kek77")
+
+[node name="Throwable" type="Node3D" parent="." unique_id=601822464 node_paths=PackedStringArray("RigidBody", "GeometryList", "InteractableBody", "UiOffset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4991082, 0)
+script = ExtResource("1_8hvjh")
+MinThrowForce = 25.0
+MaxThrowForce = 150.0
+AngularVelocityScale = 25.0
+SpinTwistDegrees = 63.0
+ThrowOffset = Vector3(0.91, -0.38, 0.745)
+HoldOffset = Vector3(0.005, -0.615, 1.26)
+BaseFollowSpeed = 150.0
+AimFollowSpeed = 150.0
+RigidBody = NodePath("..")
+GeometryList = [NodePath("../supply_crate_1_3_empty2/supply_crate_1_3_empty")]
+Action = "Hold"
+Title = "Block"
+InteractableBody = NodePath("..")
+UiOffset = NodePath("../UiOffset")
+
+[node name="supply_crate_1_3_empty2" parent="." unique_id=92469343 instance=ExtResource("2_8hvjh")]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1199849380]
+transform = Transform3D(-4.8082526e-08, -1.1, 0, 1.1, -4.8082526e-08, 0, 0, 0, 1.1, -0.2952208, 0.14028624, 0.0002014162)
+shape = SubResource("BoxShape3D_8hvjh")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=948865804]
+transform = Transform3D(-4.8082526e-08, -1.1, 0, 1.1, -4.8082526e-08, 0, 0, 0, 1.1, 0.29359746, 0.14028627, 0.0002014162)
+shape = SubResource("BoxShape3D_8hvjh")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=456635031]
+transform = Transform3D(-4.8082523e-08, 4.8082526e-08, 1.1, 1.1, 0, 4.8082526e-08, 0, 1.1, -4.8082526e-08, -0.0018922661, 0.14028625, -0.20577292)
+shape = SubResource("BoxShape3D_jfsnr")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=1558336924]
+transform = Transform3D(-4.8082523e-08, 4.8082526e-08, 1.1, 1.1, 0, 4.8082526e-08, 0, 1.1, -4.8082526e-08, -0.001892248, 0.14028625, 0.20682816)
+shape = SubResource("BoxShape3D_jfsnr")
+
+[node name="UiOffset" type="Node3D" parent="." unique_id=1575450397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39953423, 0.30426073, 0)
+
+[editable path="supply_crate_1_3_empty2"]

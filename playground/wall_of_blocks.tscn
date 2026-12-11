@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhm5g3q5q5voa"]
 
-[ext_resource type="PackedScene" uid="uid://du5l53os6i5pi" path="res://playground/block.tscn" id="1_avr2o"]
+[ext_resource type="PackedScene" uid="uid://du5l53os6i5pi" path="res://holdables/throwables/block.tscn" id="1_avr2o"]
 
 [node name="WallOfBlocks" type="Node3D" unique_id=932241229]
 

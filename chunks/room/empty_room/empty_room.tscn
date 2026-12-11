@@ -17,8 +17,8 @@ size = Vector3(8.131409, 0.7314453, 8.166565)
 script = ExtResource("1_hq654")
 GridUnit = 1.0
 LocalBounds = AABB(-3, 0, -2, 8, 4, 8)
-SnapTolerance = 0.5
-GeometryOverhang = 0.345
+SnapTolerance = 0.3
+GeometryOverhang = 0.28
 metadata/_custom_type_script = "uid://b2vwnr3o4xc7e"
 
 [node name="Connector" type="Marker3D" parent="." unique_id=2109420742]

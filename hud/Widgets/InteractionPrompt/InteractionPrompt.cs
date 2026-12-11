@@ -29,6 +29,12 @@ public partial class InteractionPrompt : HudWidget
 	{
 		if (_interactable == null) return;
 
+		if (_interactable.UiOffset == null)
+		{
+			SetProcess(false);
+			return;
+		}
+		
 		GlobalPosition = GetViewport().GetCamera3D().UnprojectPosition(_interactable.UiOffset.GlobalPosition);
 	}
 

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c04ph0j7nbik7"]
+
+[ext_resource type="Script" uid="uid://cvy8v7pdt4ypx" path="res://traits/Throwable.cs" id="1_28ay4"]
+[ext_resource type="PackedScene" uid="uid://dt6trxeoscy8u" path="res://playground/ps1_assets/Models/GLB (recommended)/Items & Weapons/canned_food_mp_5_rusty.glb" id="1_s5010"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wglgn"]
+height = 0.15612793
+radius = 0.052734375
+
+[node name="Block" type="RigidBody3D" unique_id=1541687413 groups=["Holdable"]]
+mass = 4.536
+freeze_mode = 1
+
+[node name="canned_food_mp_5_rusty2" parent="." unique_id=220641222 instance=ExtResource("1_s5010")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1341274789]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.08308412, 0)
+shape = SubResource("CylinderShape3D_wglgn")
+
+[node name="Throwable" type="Node3D" parent="." unique_id=601822464 node_paths=PackedStringArray("RigidBody", "GeometryList")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4991082, 0)
+script = ExtResource("1_28ay4")
+MinThrowForce = 25.0
+MaxThrowForce = 150.0
+AngularVelocityScale = 25.0
+SpinTwistDegrees = 63.0
+ThrowOffset = Vector3(1.2, 0, 2)
+HoldOffset = Vector3(0, 0, 2.5)
+BaseFollowSpeed = 150.0
+AimFollowSpeed = 150.0
+RigidBody = NodePath("..")
+GeometryList = [NodePath("")]
+Action = "Hold"
+Title = "Block"

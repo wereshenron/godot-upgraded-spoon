@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://brcd0l3ocimxd"]
 
-[ext_resource type="PackedScene" uid="uid://bhjv8vsyvv7xs" path="res://world/world_environment.tscn" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://71eefpmgn47l" path="res://levels/first_level.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bhjv8vsyvv7xs" path="res://world/world_environment.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://daokd5re032ms" path="res://world/teleporter.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node3D" unique_id=1451496822]
 
 [node name="Level" parent="." unique_id=1084407157 instance=ExtResource("1_h2yge")]
-
-[node name="WorldEnvironment" parent="." unique_id=1114468117 instance=ExtResource("1_1bvp3")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=994105193]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 12.9325, 10)
@@ -26,3 +24,5 @@ monitorable = false
 [node name="Teleporter2" parent="." unique_id=47569724 instance=ExtResource("5_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 529.7759, 0)
 monitorable = false
+
+[node name="WorldEnvironment" parent="." unique_id=1114468117 instance=ExtResource("3_h2yge")]

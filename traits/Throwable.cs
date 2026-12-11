@@ -22,6 +22,7 @@ public partial class Throwable : Holdable
 	public override Vector3 GetHoldOffset()
 	{
 		return HoldOffset.Lerp(ThrowOffset, IsAiming ? 1.0f : 0.0f);
+		// return HoldOffset.Lerp(ThrowOffset, 1.0f); Toggle aiming always 
 	}
 
 	public override double GetFollowSpeed(double baseSpeed)

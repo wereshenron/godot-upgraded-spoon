@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dwy0lln3oxto2"]
+
+[ext_resource type="PackedScene" uid="uid://lmfhdqwpk5lv" path="res://playground/ps1_assets/Models/other-formats/FBX/Electronics & Misc/ceiling_fan_mp_2_1_light_on.fbx" id="1_msimw"]
+
+[node name="OverheadLight" type="Node3D" unique_id=603342887]
+
+[node name="ceiling_fan_mp_2_1_light_on" parent="." unique_id=550048580 instance=ExtResource("1_msimw")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1879622618]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.38566437, 0)
+light_color = Color(0.79607844, 0.69803923, 0.4862745, 1)
+light_energy = 2.377
+light_size = 0.815
+light_bake_mode = 1
+spot_range = 3.931
+spot_attenuation = 0.74
+spot_angle = 165.7
+spot_angle_attenuation = 0.70710886
