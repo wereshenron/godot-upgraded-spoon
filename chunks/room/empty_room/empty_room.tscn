@@ -2,16 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b2vwnr3o4xc7e" path="res://chunks/ChunkBase.cs" id="1_hq654"]
 [ext_resource type="Script" uid="uid://ci5t5yngkm57u" path="res://chunks/Connector.cs" id="2_ymqkx"]
-[ext_resource type="PackedScene" uid="uid://wma2gtplq5wy" path="res://playground/building_scenes/floors/wood_floor.tscn" id="7_nh3rg"]
-[ext_resource type="PackedScene" uid="uid://cus2bg2dw6fx7" path="res://playground/ps1_assets/Models/GLB (recommended)/Modular Structures/floor_ceiling_3.glb" id="8_ni0xf"]
-[ext_resource type="PackedScene" uid="uid://c4x72vaqbnvjn" path="res://playground/ps1_assets/Models/GLB (recommended)/Lighting/lamp_5_on.glb" id="9_lu2u8"]
-[ext_resource type="PackedScene" uid="uid://pfqphdx6p335" path="res://playground/building_scenes/doorways/doorway_half.tscn" id="9_siayy"]
-[ext_resource type="PackedScene" uid="uid://d0gxbrmsfwtpt" path="res://playground/building_scenes/walls/patterned_wall_half.tscn" id="11_y32qf"]
-[ext_resource type="PackedScene" uid="uid://ch78fp3jmchib" path="res://playground/building_scenes/walls/patterned_wall.tscn" id="12_uwe6q"]
-[ext_resource type="PackedScene" uid="uid://c3o66pf42bhu4" path="res://playground/building_scenes/walls/windowed_wall.tscn" id="13_swb6s"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_p5f2l"]
-size = Vector3(8.131409, 0.7314453, 8.166565)
+[ext_resource type="PackedScene" uid="uid://wma2gtplq5wy" path="res://playground/building_scenes/floors/wood_floor.tscn" id="4_wmepd"]
+[ext_resource type="PackedScene" uid="uid://dwy0lln3oxto2" path="res://playground/building_scenes/lights/fan_1.tscn" id="5_bvl7q"]
+[ext_resource type="PackedScene" uid="uid://d0gxbrmsfwtpt" path="res://playground/building_scenes/walls/patterned_wall_half.tscn" id="5_siayy"]
+[ext_resource type="PackedScene" uid="uid://c3o66pf42bhu4" path="res://playground/building_scenes/walls/windowed_wall.tscn" id="6_jcbui"]
+[ext_resource type="PackedScene" uid="uid://ch78fp3jmchib" path="res://playground/building_scenes/walls/patterned_wall.tscn" id="7_pfaqf"]
+[ext_resource type="PackedScene" uid="uid://pfqphdx6p335" path="res://playground/building_scenes/doorways/doorway_half.tscn" id="8_4txop"]
 
 [node name="EmptyRoom" type="Node3D" unique_id=102316227]
 script = ExtResource("1_hq654")
@@ -33,97 +29,67 @@ gizmo_extents = 2.69
 script = ExtResource("2_ymqkx")
 metadata/_custom_type_script = "uid://ci5t5yngkm57u"
 
-[node name="Walls" type="Node3D" parent="." unique_id=471805191]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 0)
-
-[node name="Floor" type="Node3D" parent="." unique_id=848469796]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 0)
-
-[node name="WoodFloor" parent="Floor" unique_id=1539599661 instance=ExtResource("7_nh3rg")]
-
-[node name="WoodFloor2" parent="Floor" unique_id=180851159 instance=ExtResource("7_nh3rg")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7484555e-07, 0, -4)
-
-[node name="WoodFloor3" parent="Floor" unique_id=1912170443 instance=ExtResource("7_nh3rg")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, -1.7484555e-07)
-
-[node name="WoodFloor4" parent="Floor" unique_id=173155838 instance=ExtResource("7_nh3rg")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, -4.0000005)
-
 [node name="Ceiling" type="Node3D" parent="." unique_id=1237743650]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ceiling" unique_id=1033714924]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 4.5489635, 3, -0.83738947)
-collision_layer = 32769
-collision_mask = 32769
+[node name="OverheadFan" parent="Ceiling" unique_id=603342887 instance=ExtResource("5_bvl7q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999999, 3, -3)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling/StaticBody3D" unique_id=887493397]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, -2.5664825, -1.1172487, -0.2019999)
-shape = SubResource("BoxShape3D_p5f2l")
+[node name="WoodFloor" parent="Ceiling" unique_id=1539599661 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3, 0)
 
-[node name="floor_ceiling_32" parent="Ceiling" unique_id=338005273 instance=ExtResource("8_ni0xf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, 0)
+[node name="WoodFloor2" parent="Ceiling" unique_id=338037325 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7484555e-07, 3, -4)
 
-[node name="floor_ceiling_33" parent="Ceiling" unique_id=1673896905 instance=ExtResource("8_ni0xf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+[node name="WoodFloor3" parent="Ceiling" unique_id=362963644 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.9999998, 3, -4)
 
-[node name="floor_ceiling_34" parent="Ceiling" unique_id=1050659598 instance=ExtResource("8_ni0xf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, -4)
+[node name="WoodFloor4" parent="Ceiling" unique_id=1079027177 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 3, 1.1920929e-07)
 
-[node name="floor_ceiling_35" parent="Ceiling" unique_id=630157316 instance=ExtResource("8_ni0xf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -4)
+[node name="Floor" type="Node3D" parent="." unique_id=1069213550]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -3, 0)
 
-[node name="lamp_5_on2" parent="Ceiling" unique_id=300687987 instance=ExtResource("9_lu2u8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 0)
+[node name="WoodFloor" parent="Floor" unique_id=1267946036 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3, 0)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Ceiling/lamp_5_on2" unique_id=1115513685]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-light_color = Color(0.79607844, 0.69803923, 0.4862745, 1)
-light_energy = 2.377
-spot_range = 7.206
-spot_attenuation = 0.23
-spot_angle = 104.85
-spot_angle_attenuation = 0.70710886
+[node name="WoodFloor2" parent="Floor" unique_id=1138064803 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7484555e-07, 3, -4)
 
-[node name="lamp_5_on3" parent="Ceiling" unique_id=1730109304 instance=ExtResource("9_lu2u8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9999998, 3, -5)
+[node name="WoodFloor3" parent="Floor" unique_id=641669215 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.9999998, 3, -4)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Ceiling/lamp_5_on3" unique_id=138018693]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-light_color = Color(0.79607844, 0.69803923, 0.4862745, 1)
-light_energy = 2.377
-spot_range = 7.206
-spot_attenuation = 0.23
-spot_angle = 104.85
-spot_angle_attenuation = 0.70710886
+[node name="WoodFloor4" parent="Floor" unique_id=1535232659 instance=ExtResource("4_wmepd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 3, 1.1920929e-07)
 
-[node name="PatternedWallHalf" parent="." unique_id=1421913786 instance=ExtResource("11_y32qf")]
+[node name="Walls" type="Node3D" parent="." unique_id=2042532860]
+
+[node name="PatternedWallHalf2" parent="Walls" unique_id=1421913786 instance=ExtResource("5_siayy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 5)
+
+[node name="PatternedWallHalf" parent="Walls" unique_id=2106723616 instance=ExtResource("5_siayy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
 
-[node name="PatternedWallHalf2" parent="." unique_id=261756547 instance=ExtResource("12_uwe6q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
-
-[node name="PatternedWallHalf3" parent="." unique_id=975058118 instance=ExtResource("12_uwe6q")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
-
-[node name="window_2_1_single3" parent="." unique_id=1076370147 instance=ExtResource("13_swb6s")]
+[node name="window_2_1_single3" parent="Walls" unique_id=1076370147 instance=ExtResource("6_jcbui")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, 4)
 
-[node name="PatternedWallHalf4" parent="." unique_id=518968018 instance=ExtResource("12_uwe6q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6)
+[node name="PatternedWall2" parent="Walls" unique_id=736417645 instance=ExtResource("7_pfaqf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0)
 
-[node name="PatternedWallHalf5" parent="." unique_id=1179421647 instance=ExtResource("12_uwe6q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 6)
+[node name="PatternedWall3" parent="Walls" unique_id=1527201851 instance=ExtResource("7_pfaqf")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0, 6)
 
-[node name="doorway_2_1_half2" parent="." unique_id=771324521 instance=ExtResource("9_siayy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -2)
+[node name="PatternedWall5" parent="Walls" unique_id=1329986325 instance=ExtResource("7_pfaqf")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 5, 0, 0)
 
-[node name="doorway_2_1_half3" parent="." unique_id=1350376675 instance=ExtResource("9_siayy")]
+[node name="PatternedWall4" parent="Walls" unique_id=1183090946 instance=ExtResource("7_pfaqf")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0, 6)
+
+[node name="PatternedWall6" parent="Walls" unique_id=616770426 instance=ExtResource("7_pfaqf")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0, -2)
+
+[node name="DoorwayHalf" parent="Walls" unique_id=771324521 instance=ExtResource("8_4txop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="DoorwayHalf2" parent="Walls" unique_id=237732673 instance=ExtResource("8_4txop")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 3)
-
-[node name="PatternedWall" parent="." unique_id=1784008453 instance=ExtResource("12_uwe6q")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, 0)
-
-[node name="PatternedWallHalf6" parent="." unique_id=1770160468 instance=ExtResource("11_y32qf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 5)

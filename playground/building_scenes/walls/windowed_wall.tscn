@@ -32,6 +32,7 @@ cull_mode = 2
 albedo_texture = ExtResource("3_mn7fl")
 emission_enabled = true
 emission = Color(0.58383155, 0.58383155, 0.58383155, 1)
+emission_energy_multiplier = 4.51
 emission_operator = 1
 emission_texture = ExtResource("4_nir2j")
 texture_filter = 2

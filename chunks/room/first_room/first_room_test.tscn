@@ -2,18 +2,20 @@
 
 [ext_resource type="Script" uid="uid://b2vwnr3o4xc7e" path="res://chunks/ChunkBase.cs" id="1_r0oo1"]
 [ext_resource type="Script" uid="uid://ci5t5yngkm57u" path="res://chunks/Connector.cs" id="2_woh42"]
+[ext_resource type="PackedScene" uid="uid://wma2gtplq5wy" path="res://playground/building_scenes/floors/wood_floor.tscn" id="4_woh42"]
 [ext_resource type="PackedScene" uid="uid://c1q0j4isuh0pu" path="res://playground/building_scenes/lights/overhead_light.tscn" id="4_xnqdp"]
 [ext_resource type="PackedScene" uid="uid://bathrloyj06tw" path="res://holdables/weapons/guns/deagle.tscn" id="5_5wsw7"]
 [ext_resource type="PackedScene" uid="uid://d14s0577260hg" path="res://playground/ps1_assets/Models/GLB (recommended)/Furniture/coffee_table_1_1.glb" id="6_77nyx"]
 [ext_resource type="Texture2D" uid="uid://da8l2grayp6ld" path="res://playground/ps1_assets/Models/GLB (recommended)/Furniture/coffee_table_1_1_wood_3.png" id="6_cef03"]
 [ext_resource type="PackedScene" uid="uid://cirnotkwyri7m" path="res://holdables/util/flashlight.tscn" id="7_64xd1"]
-[ext_resource type="PackedScene" uid="uid://tn46hddx8cuv" path="res://chunks/room/first_room/first_room_test.glb" id="8_yobkr"]
 [ext_resource type="Texture2D" uid="uid://vi3f7gjedvuj" path="res://playground/ps1_assets/Models/GLB (recommended)/Items & Weapons/flashlight_mp_1_flashlight_1.png" id="10_xnqdp"]
 [ext_resource type="Texture2D" uid="uid://cnjgtmawrm04p" path="res://playground/ps1_assets/Models/GLB (recommended)/Items & Weapons/flashlight_mp_1_flashlight_1_emission.png" id="11_5wsw7"]
-[ext_resource type="LightmapGIData" uid="uid://pvupqnrleddb" path="res://chunks/room/first_room/first_room.lmbake" id="12_ehrat"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_p5f2l"]
-size = Vector3(8.131409, 0.18652344, 8.166565)
+[ext_resource type="PackedScene" uid="uid://du5l53os6i5pi" path="res://holdables/throwables/block.tscn" id="11_r0oo1"]
+[ext_resource type="PackedScene" uid="uid://il5raxn7vg24" path="res://playground/building_scenes/lights/lamp_1.tscn" id="11_u70hl"]
+[ext_resource type="PackedScene" uid="uid://d0gxbrmsfwtpt" path="res://playground/building_scenes/walls/patterned_wall_half.tscn" id="13_5wsw7"]
+[ext_resource type="PackedScene" uid="uid://ch78fp3jmchib" path="res://playground/building_scenes/walls/patterned_wall.tscn" id="13_ycq7a"]
+[ext_resource type="PackedScene" uid="uid://c3o66pf42bhu4" path="res://playground/building_scenes/walls/windowed_wall.tscn" id="14_77nyx"]
+[ext_resource type="PackedScene" uid="uid://pfqphdx6p335" path="res://playground/building_scenes/doorways/doorway_half.tscn" id="16_64xd1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfjpf"]
 resource_name = "wood_3"
@@ -111,6 +113,9 @@ VerticalUnit = 2.0
 GeometryOverhang = 0.555
 metadata/_custom_type_script = "uid://b2vwnr3o4xc7e"
 
+[node name="Block" parent="." unique_id=1541687413 instance=ExtResource("11_r0oo1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83226836, 0.522491, 4.1678934)
+
 [node name="Connector" type="Marker3D" parent="." unique_id=2109420742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 top_level = true
@@ -119,19 +124,19 @@ script = ExtResource("2_woh42")
 metadata/_custom_type_script = "uid://ci5t5yngkm57u"
 
 [node name="Ceiling" type="Node3D" parent="." unique_id=1237743650]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -1, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ceiling" unique_id=1033714924]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 4.5489635, 3, -0.83738947)
-collision_layer = 32769
-collision_mask = 32769
+[node name="WoodFloor" parent="Ceiling" unique_id=1539599661 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 4, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling/StaticBody3D" unique_id=887493397]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, -2.5664825, -1.1172487, -0.2019999)
-shape = SubResource("BoxShape3D_p5f2l")
+[node name="WoodFloor2" parent="Ceiling" unique_id=1010979447 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7484555e-07, 4, -4)
 
-[node name="lamp_5_on2" parent="Ceiling" unique_id=603342887 instance=ExtResource("4_xnqdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -2)
+[node name="WoodFloor3" parent="Ceiling" unique_id=2089957686 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.9999998, 4, -4)
+
+[node name="WoodFloor4" parent="Ceiling" unique_id=301646203 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 4, 1.1920929e-07)
 
 [node name="Deagle" parent="." unique_id=1275172979 instance=ExtResource("5_5wsw7")]
 transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 3.9279556, 0.713014, 2.507576)
@@ -159,26 +164,59 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0014958, 0.66369766, -5.004
 [node name="flashlight_mp_1" parent="Decor/Flashlight" index="0" unique_id=426084896]
 mesh = SubResource("ArrayMesh_7wvk3")
 
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1132845094]
-supersampling = true
-directional = true
-bias = 0.02
-light_data = ExtResource("12_ehrat")
-
 [node name="Floor" type="Node3D" parent="." unique_id=919520592]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1, -3, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1479379289]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 4.5489635, 3, -0.83738947)
-collision_layer = 32769
-collision_mask = 32769
+[node name="WoodFloor" parent="Floor" unique_id=2144882581 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1885973368]
-transform = Transform3D(1, -4.371139e-08, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, -4.3710763e-08, -1, -4.3711385e-08, -2.5664825, -1.1172487, 0.07046094)
-shape = SubResource("BoxShape3D_p5f2l")
+[node name="WoodFloor2" parent="Floor" unique_id=352847525 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7484555e-07, 3, -4)
 
-[node name="first_room_test" parent="." unique_id=699379701 instance=ExtResource("8_yobkr")]
+[node name="WoodFloor3" parent="Floor" unique_id=420125960 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.9999998, 3, -4)
+
+[node name="WoodFloor4" parent="Floor" unique_id=1995511838 instance=ExtResource("4_woh42")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 3, 1.1920929e-07)
+
+[node name="OverheadLight" parent="." unique_id=603342887 instance=ExtResource("4_xnqdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, -2)
+
+[node name="OmniLight3D" parent="OverheadLight" index="2" unique_id=311181385]
+omni_range = 2.982
+
+[node name="Lamp1" parent="." unique_id=1591276443 instance=ExtResource("11_u70hl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0011687, 0.6520456, 3.5248685)
+
+[node name="Walls" type="Node3D" parent="." unique_id=13680684]
+
+[node name="PatternedWallHalf" parent="Walls" unique_id=1421913786 instance=ExtResource("13_5wsw7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="window_2_1_single3" parent="Walls" unique_id=1076370147 instance=ExtResource("14_77nyx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, 4)
+
+[node name="PatternedWall" parent="Walls" unique_id=74573760 instance=ExtResource("13_ycq7a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 4)
+
+[node name="PatternedWall2" parent="Walls" unique_id=517632957 instance=ExtResource("13_ycq7a")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0)
+
+[node name="PatternedWall3" parent="Walls" unique_id=568368951 instance=ExtResource("13_ycq7a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0, 6)
+
+[node name="PatternedWall5" parent="Walls" unique_id=858885661 instance=ExtResource("13_ycq7a")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 5, 0, 0)
+
+[node name="PatternedWall4" parent="Walls" unique_id=847036371 instance=ExtResource("13_ycq7a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0, 6)
+
+[node name="PatternedWall6" parent="Walls" unique_id=1455740322 instance=ExtResource("13_ycq7a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0, -2)
+
+[node name="DoorwayHalf" parent="Walls" unique_id=771324521 instance=ExtResource("16_64xd1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [editable path="Decor/coffee_table_1_12"]
 [editable path="Decor/Flashlight"]
-[editable path="first_room_test"]
+[editable path="OverheadLight"]

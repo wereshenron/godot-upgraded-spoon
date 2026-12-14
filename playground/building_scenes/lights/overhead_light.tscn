@@ -153,14 +153,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065000534, 0.039998055)
 mesh = SubResource("ArrayMesh_f0arr")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1879622618]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -0.73977023, 0.67285955, 0, -0.67285955, -0.73977023, 0, 0, 0)
+visible = false
 light_color = Color(0.79607844, 0.69803923, 0.4862745, 1)
 light_energy = 2.377
 light_size = 0.815
-light_bake_mode = 1
 shadow_enabled = true
 distance_fade_enabled = true
 spot_range = 7.206
 spot_attenuation = 0.23
-spot_angle = 129.89
+spot_angle = 33.33
 spot_angle_attenuation = 0.70710886
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=311181385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21491303, 0.47739923)
+light_color = Color(0.79607844, 0.69803923, 0.4862745, 1)
+light_energy = 1.425
+light_indirect_energy = 4.285
+light_size = 0.755
+omni_range = 6.232
+omni_attenuation = 0.35
+omni_shadow_mode = 0

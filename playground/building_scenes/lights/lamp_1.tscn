@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://il5raxn7vg24"]
+
+[ext_resource type="PackedScene" uid="uid://1m4sk16qgw3s" path="res://playground/building_scenes/lights/lamp_1.blend" id="1_khj0v"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2pu3u"]
+radius = 0.1274414
+height = 0.49145508
+
+[node name="Lamp1" type="Node3D" unique_id=1591276443]
+
+[node name="lamp_12" parent="." unique_id=1884960996 instance=ExtResource("1_khj0v")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1966143467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4280263, 0)
+light_color = Color(0.79607844, 0.69803923, 0.4862745, 1)
+light_size = 0.755
+omni_range = 6.232
+omni_attenuation = 0.4
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=795880639]
+collision_layer = 32769
+collision_mask = 32769
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1528476775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23449707, 0)
+shape = SubResource("CapsuleShape3D_2pu3u")

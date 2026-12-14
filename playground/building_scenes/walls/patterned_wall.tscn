@@ -6,3 +6,6 @@
 
 [node name="PatternedWallHalf2" parent="." unique_id=566202011 instance=ExtResource("1_v4snv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="PatternedWallHalf3" parent="." unique_id=1444381047 instance=ExtResource("1_v4snv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
