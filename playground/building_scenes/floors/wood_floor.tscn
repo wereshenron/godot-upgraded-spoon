@@ -72,7 +72,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_u3v3h")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ync8c"]
-size = Vector3(4.0603027, 0.051696777, 4.045044)
+size = Vector3(4.0603027, 0.14977264, 4.045044)
 
 [node name="WoodFloor" type="Node3D" unique_id=1539599661]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
@@ -85,4 +85,5 @@ collision_mask = 32769
 mesh = SubResource("ArrayMesh_ce054")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1793076659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.037304223, 0)
 shape = SubResource("BoxShape3D_ync8c")
