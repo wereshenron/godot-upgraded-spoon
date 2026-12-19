@@ -140,8 +140,8 @@ public partial class LevelGenerator : Node3D
 				var mine = fits[_rng.RandiRange(0, fits.Count - 1)];
 				var flip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi), Vector3.Zero);
 				newChunk.Transform = anchor.GlobalTransform * flip * mine.Transform.AffineInverse();
-				// var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds).Grow(-0.1f);
-				var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds);
+				var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds).Grow(-0.1f);
+				// var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds);
 
 				
 				if (!_live.Values.Any(b => b.Intersects(bounds)))
