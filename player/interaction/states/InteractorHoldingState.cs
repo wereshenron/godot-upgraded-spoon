@@ -154,7 +154,6 @@ public partial class InteractorHoldingState : State<Interactor>
 	{
 		if (!_camera.AimRaycast.IsColliding()) return new AimContext(_origin, _cameraForward, _aimPoint);
 
-		// GD.Print(_camera.AimRaycast.GetCollider());
 		_aimPoint = _camera.AimRaycast.GetCollisionPoint();
 
 		return new AimContext(_origin, _cameraForward, _aimPoint);
@@ -166,8 +165,9 @@ public partial class InteractorHoldingState : State<Interactor>
 		{
 			_heldObject.SetShouldHover(false);
 			_heldObject.IsAiming = false;
+			GD.Print(_heldObject.RigidBody);
 			_heldObject.RigidBody.AngularVelocity = new Vector3((float)Random.Shared.NextDouble(), (float)Random.Shared.NextDouble(), (float)Random.Shared.NextDouble());
-			_heldObject.RigidBody.ApplyCentralImpulse(_cameraForward * 1.0f);
+			_heldObject.RigidBody.ApplyCentralImpulse(_cameraForward * 1.5f);
 		}
 
 		OnTransitioned(this, "Idle", new Dictionary());

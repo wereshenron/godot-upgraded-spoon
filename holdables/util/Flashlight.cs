@@ -16,12 +16,14 @@ public partial class Flashlight : Holdable
 	private RayCast3D _aimRaycast;
 	private Vector3 _direction = Vector3.Zero;
 
-	private bool _isShining = false;
+	private bool _isShining;
 	private bool _shiningChangeQueued = true;
 
 	public override void _Ready()
 	{
 		base._Ready();
+
+		RigidBody ??= GetParent<RigidBody3D>();
 		
 		_aimRaycast = GameManager.Instance.Player.Camera.AimRaycast;
 	}
@@ -69,25 +71,6 @@ public partial class Flashlight : Holdable
 				SignalBus.Instance.RaiseShowReticle(true);
 				break;
 		};
-	}
-
-	private void HandleAim(InputPhase phase)
-	{
-		switch (phase)
-		{
-			case InputPhase.Pressed:
-				IsAiming = true;
-				SignalBus.Instance.RaiseShowReticle(false);
-				break;
-			case InputPhase.Released:
-				IsAiming = false;
-				SignalBus.Instance.RaiseShowReticle(true);
-				break;
-			case InputPhase.Held:
-				break;
-			default:
-				throw new ArgumentOutOfRangeException(nameof(phase), phase, null);
-		}
 	}
 	
 	public override void UpdateHold(Node3D holdPivot, double delta)

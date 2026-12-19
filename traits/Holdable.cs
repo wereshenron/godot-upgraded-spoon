@@ -4,11 +4,12 @@ using Godot.Collections;
 using upgradedspoon.globals;
 using upgradedspoon.player.interaction;
 using upgradedspoon.player.interaction.states;
+using upgradedspoon.traits.interactable;
 using upgradedspoon.types;
 
 namespace upgradedspoon.traits;
 
-public abstract partial class Holdable : interactable.Interactable
+public abstract partial class Holdable : Interactable
 {
 	[Export] public Vector3 HoldOffset = new(2.4f, -0.195f, 0.355f);
 	[Export] public double MovementLowerThreshold = 0.33;

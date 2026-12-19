@@ -77,7 +77,7 @@ public partial class LevelGenerator : Node3D
 			var reserved = _openConnectors.Count + _toCap.Count;
 			var allowedNewOpen = MaxRooms - _live.Count - 1 - reserved;
 			
-			GD.Print($"live={_live.Count} open={_openConnectors.Count} toCap={_toCap.Count} allowed={allowedNewOpen} max={MaxRooms} anchor={room.SceneFilePath}");
+			// GD.Print($"live={_live.Count} open={_openConnectors.Count} toCap={_toCap.Count} allowed={allowedNewOpen} max={MaxRooms} anchor={room.SceneFilePath}");
 			
 			if (allowedNewOpen < 0 || !Link(room, conn, pool, allowedNewOpen))
 				_toCap.Add((room, conn));
@@ -95,7 +95,7 @@ public partial class LevelGenerator : Node3D
 		}
 
 		_toCap.Clear();
-		GD.Print($"final live={_live.Count}");
+		// GD.Print($"final live={_live.Count}");
 	}
 
 	private void RegisterOpen(ChunkBase room, Connector except)
@@ -103,7 +103,7 @@ public partial class LevelGenerator : Node3D
 		foreach (var c in room.GetConnectors())
 		{
 			var skip = c == except;
-			GD.Print($"  conn {c.Name} pos={c.GlobalPosition} fwd={-c.GlobalBasis.Z} id={c.GetInstanceId()} except={except?.GetInstanceId()} skip={skip}");
+			// GD.Print($"  conn {c.Name} pos={c.GlobalPosition} fwd={-c.GlobalBasis.Z} id={c.GetInstanceId()} except={except?.GetInstanceId()} skip={skip}");
 			if (!skip) _openConnectors.Add((room, c));
 		}
 	}
@@ -140,7 +140,8 @@ public partial class LevelGenerator : Node3D
 				var mine = fits[_rng.RandiRange(0, fits.Count - 1)];
 				var flip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi), Vector3.Zero);
 				newChunk.Transform = anchor.GlobalTransform * flip * mine.Transform.AffineInverse();
-				var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds).Grow(-0.1f);
+				// var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds).Grow(-0.1f);
+				var bounds = (GlobalTransform * newChunk.Transform * newChunk.LocalBounds);
 
 				
 				if (!_live.Values.Any(b => b.Intersects(bounds)))
@@ -164,7 +165,7 @@ public partial class LevelGenerator : Node3D
 						return true;
 					}
 
-					GD.Print("Not cappable");
+					// GD.Print("Not cappable");
 
 					_live.Remove(newChunk); // rejected, fall through to Free() below
 				}
@@ -193,13 +194,13 @@ public partial class LevelGenerator : Node3D
 
 	private bool CanAttachAny(Connector anchor, Transform3D worldAnchor, IReadOnlyList<ChunkData> source)
 	{
-		GD.Print(source);
+		// GD.Print(source);
 		if (source == null) return false;
 
 		foreach (var data in source) // try all of them, not random, so a "no" is a real no
 		{
 			var probe = data.ChunkScene.Instantiate<ChunkBase>();
-			GD.Print(probe.SceneFilePath);
+			// GD.Print(probe.SceneFilePath);
 			try
 			{
 				foreach (var c in probe.GetConnectors().Where(c => c.Size == anchor.Size))

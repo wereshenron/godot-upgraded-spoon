@@ -19,7 +19,6 @@ public partial class Level : Node3D
         _seed = ManualSeed != 0 ? ManualSeed : gameManager.RNG.Seed;
 
         // Long hallway seed = 4911175833136552360
-        GD.Print(_seed);
         LevelGenerator.Generate(
             gameManager.ChunkRegistry.FixedStart,
             gameManager.ChunkRegistry.Chunks,

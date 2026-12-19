@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using Godot.Collections;
+using upgradedspoon.globals;
 using upgradedspoon.player.interaction;
 
 namespace upgradedspoon.traits.interactable;
@@ -27,12 +28,12 @@ public abstract partial class Interactable : Node3D
 
 	public override void _Ready()
 	{
-		InteractableBody.AddToGroup(InteractableName);
-		InteractableBody.SetCollisionLayerValue(2, true);
+		InteractableBody?.AddToGroup(InteractableName);
+		InteractableBody?.SetCollisionLayerValue(2, true);
 
 		_outlineShaderMaterial = GD.Load<ShaderMaterial>("res://textures/materials/outline.tres");
 		_setBlend = Callable.From<double>(SetBlend);
-		globals.SignalBus.Instance.LookedAway += (_, _) => { SetHighlight(false); };
+		SignalBus.Instance.LookedAway += (_, _) => { SetHighlight(false); };
 	}
 
 	public void SetHighlight(bool highlight)
