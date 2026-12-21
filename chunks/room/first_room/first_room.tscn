@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://d0kdn6jxbcn2y"]
+[gd_scene format=3 uid="uid://bwfqbf3ye2612"]
 
 [ext_resource type="Script" uid="uid://b2vwnr3o4xc7e" path="res://chunks/ChunkBase.cs" id="1_uea51"]
 [ext_resource type="PackedScene" uid="uid://d0gxbrmsfwtpt" path="res://playground/building_scenes/walls/patterned_wall_half.tscn" id="4_3rm2m"]
@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://pfqphdx6p335" path="res://playground/building_scenes/doorways/doorway_half.tscn" id="9_wb8gq"]
 [ext_resource type="PackedScene" uid="uid://d14s0577260hg" path="res://playground/ps1_assets/Models/GLB (recommended)/Furniture/coffee_table_1_1.glb" id="10_w8xmq"]
 [ext_resource type="PackedScene" uid="uid://c3o66pf42bhu4" path="res://playground/building_scenes/walls/windowed_wall.tscn" id="11_7f0qq"]
-[ext_resource type="LightmapGIData" uid="uid://pvupqnrleddb" path="res://chunks/room/first_room/first_room.lmbake" id="12_3rm2m"]
 [ext_resource type="PackedScene" uid="uid://bathrloyj06tw" path="res://holdables/weapons/guns/deagle.tscn" id="12_hc61n"]
 [ext_resource type="Script" uid="uid://ci5t5yngkm57u" path="res://chunks/Connector.cs" id="13_jibk7"]
 [ext_resource type="PackedScene" uid="uid://cirnotkwyri7m" path="res://holdables/util/flashlight.tscn" id="13_uea51"]
@@ -127,9 +126,3 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0
 
 [node name="WoodFloor4" parent="Ceiling2" unique_id=293718456 instance=ExtResource("6_2w1pf")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, -4.0000005)
-
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1132845094]
-supersampling = true
-directional = true
-bias = 0.02
-light_data = ExtResource("12_3rm2m")

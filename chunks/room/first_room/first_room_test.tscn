@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bwfqbf3ye2612"]
+[gd_scene format=4 uid="uid://cnu0a21erjdvd"]
 
 [ext_resource type="Script" uid="uid://b2vwnr3o4xc7e" path="res://chunks/ChunkBase.cs" id="1_r0oo1"]
 [ext_resource type="Script" uid="uid://ci5t5yngkm57u" path="res://chunks/Connector.cs" id="2_woh42"]
@@ -110,7 +110,7 @@ GridUnit = 1.0
 LocalBounds = AABB(-3, 0, -2, 8, 4, 8)
 SnapTolerance = 0.5
 VerticalUnit = 2.0
-GeometryOverhang = 0.555
+GeometryOverhang = 0.1
 metadata/_custom_type_script = "uid://b2vwnr3o4xc7e"
 
 [node name="Block" parent="." unique_id=1541687413 instance=ExtResource("11_r0oo1")]

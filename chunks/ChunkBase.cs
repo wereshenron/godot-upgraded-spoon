@@ -60,13 +60,13 @@ public partial class ChunkBase : Node3D
     [Export(PropertyHint.Range, "0,0.5,0.005,suffix:m")]
     public float SnapTolerance { get; set; } = 0.1f;
 
-// Y doesn't need to match GridUnit (connectors only check X/Z), so it gets its own step.
+    // Y doesn't need to match GridUnit (connectors only check X/Z), so it gets its own step.
     [Export] public float VerticalUnit { get; set; } = 4f;
 
-// Tolerance for the "sticks out past LocalBounds" warning (trim, baseboards, etc.)
+    // Tolerance for the "sticks out past LocalBounds" warning (trim, baseboards, etc.)
     [Export] public float GeometryOverhang { get; set; } = 0.15f;
 
-// Button: moves each connector onto the nearest bounds face + grid lattice
+    // Button: moves each connector onto the nearest bounds face + grid lattice
     [Export]
     public bool SnapConnectorsToBounds
     {
@@ -77,7 +77,13 @@ public partial class ChunkBase : Node3D
         }
     }
 
-    public ChunkData ChunkData { get; set; }
+    [Export] public ChunkData ChunkData { get; set; }
+
+    private Aabb _localBounds;
+    private float _gridUnit = 4f;
+    private bool _showGrid = true;
+    private const string DebugName = "__BoundsDebug";
+    private const string GridName = "__GridDebug";
 
     private void FitBounds()
     {
@@ -253,13 +259,6 @@ public partial class ChunkBase : Node3D
 
     public IEnumerable<Connector> GetConnectors() =>
         FindChildren("*", "Marker3D", true, false).OfType<Connector>();
-
-    private Aabb _localBounds;
-    private float _gridUnit = 4f;
-    private bool _showGrid = true;
-
-    private const string DebugName = "__BoundsDebug";
-    private const string GridName = "__GridDebug";
 
     public override void _Ready()
     {

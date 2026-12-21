@@ -14,7 +14,7 @@
 
 [node name="LivingRoom" type="Node3D" unique_id=102316227]
 script = ExtResource("1_tmhrv")
-GridUnit = 1.0
+GridUnit = 0.5
 LocalBounds = AABB(-3, 0, -2, 8, 4, 12)
 SnapTolerance = 0.3
 GeometryOverhang = 0.2

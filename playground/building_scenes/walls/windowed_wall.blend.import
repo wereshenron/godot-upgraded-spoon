@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bb3ihpjf5jffr"
-path="res://.godot/imported/first_room.gltf-016fb4ac53e6d3b40ba896ff2461582e.scn"
+uid="uid://xbxx023qbkdv"
+path="res://.godot/imported/windowed_wall.blend-210188e1aee62c6bc935ccfe4a607da2.scn"
 
 [deps]
 
-source_file="res://chunks/room/first_room/first_room.gltf"
-dest_files=["res://.godot/imported/first_room.gltf-016fb4ac53e6d3b40ba896ff2461582e.scn"]
+source_file="res://playground/building_scenes/walls/windowed_wall.blend"
+dest_files=["res://.godot/imported/windowed_wall.blend-210188e1aee62c6bc935ccfe4a607da2.scn"]
 
 [params]
 
@@ -41,6 +41,24 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
+blender/nodes/visible=0
+blender/nodes/active_collection_only=false
+blender/nodes/punctual_lights=true
+blender/nodes/cameras=true
+blender/nodes/custom_properties=true
+blender/nodes/modifiers=1
+blender/meshes/vertex_colors=1
+blender/meshes/uvs=true
+blender/meshes/normals=true
+blender/meshes/export_geometry_nodes_instances=false
+blender/meshes/gpu_instances=false
+blender/meshes/tangents=true
+blender/meshes/skins=2
+blender/meshes/export_bones_deforming_mesh_only=false
+blender/materials/unpack_enabled=true
+blender/materials/export_materials=1
+blender/animation/limit_playback=true
+blender/animation/always_sample=true
+blender/animation/group_tracks=true
 gltf/naming_version=2
-gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
